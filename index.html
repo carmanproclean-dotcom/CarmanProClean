@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carman Pro Clean | Family-Owned Cleaning Service</title>
+
+<meta name="description" content="Family-owned cleaning service in Carman. Only $60/hour for a professional 2-person team.">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+             url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80');
+  background-size:cover;
+  background-attachment:fixed;
+  color:#f2f2f2;
+  text-align:center;
+}
+
+.container{
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+  padding-bottom:120px;
+  background:rgba(0,0,0,0.65);
+  border-radius:12px;
+  margin-top:20px;
+}
+
+h1{
+  font-size:26px;
+  margin:10px 0;
+}
+
+.highlight{
+  font-size:20px;
+  margin:15px 0;
+  font-weight:bold;
+  color:#d7b25c;
+}
+
+.sub{
+  color:#ddd;
+  margin-bottom:20px;
+}
+
+.btn{
+  display:inline-block;
+  margin:8px;
+  padding:14px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+}
+
+.call{ background:#d7b25c; color:#000; }
+.whatsapp{ background:#1f7a4d; }
+
+.section{ margin-top:30px; }
+.small{ font-size:14px; color:#ccc; }
+
+.card{
+  margin-top:14px;
+  padding:16px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:8px;
+  border:none;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#d7b25c;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* Sticky */
+.sticky-bar{
+  position:fixed;
+  left:0; right:0; bottom:0;
+  display:flex;
+  gap:10px;
+  padding:10px;
+  background:rgba(0,0,0,0.9);
+}
+.sticky-btn{
+  flex:1;
+  padding:14px;
+  border-radius:10px;
+  font-weight:bold;
+  text-decoration:none;
+  text-align:center;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+}
+.sticky-btn.call{ background:#d7b25c; color:#000; }
+.sticky-btn.whatsapp{ background:#1f7a4d; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Family-Owned Cleaning Service</h1>
+
+<div class="highlight">
+"Only $60/hour for a professional 2-person team"
+</div>
+
+<p class="sub">
+Local team proudly serving Carman and nearby communities.
+Minimum booking: 2 hours.
+</p>
+
+<a class="btn call" href="tel:+12049519134">📞 Call Now</a>
+<a class="btn whatsapp" id="waTop" href="#" target="_blank">💬 WhatsApp</a>
+<a class="btn" id="smsTop" href="#">📩 Text SMS</a>
+
+<div class="section card">
+<h2>About Us</h2>
+<p class="small">
+We are a small family-owned business focused on quality, honesty, and reliable service.
+We treat every home with care and respect.
+</p>
+</div>
+
+<div class="section card">
+<h2>Services</h2>
+<p>Regular Cleaning — $60/hour</p>
+<p>Deep Cleaning — $70/hour</p>
+<p>Carpet Extraction — $70+/room</p>
+<p>Handyman — $70/hour</p>
+</div>
+
+<div class="section">
+<strong>Limited spots this week — message now to book.</strong>
+</div>
+
+<div class="section">
+<h2>Get Free Quote</h2>
+
+<form name="quote" method="POST" data-netlify="true">
+<input type="hidden" name="form-name" value="quote">
+
+<input id="name" type="text" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<textarea id="msg" placeholder="Service + size + preferred day/time"></textarea>
+
+<button type="submit">Send Request</button>
+</form>
+</div>
+
+<div class="section small">
+Carman, Manitoba • 204-951-9134
+</div>
+
+</div>
+
+<div class="sticky-bar">
+<a class="sticky-btn call" href="tel:+12049519134">📞 Call</a>
+<a class="sticky-btn whatsapp" id="waSticky" href="#" target="_blank">💬 WhatsApp</a>
+<a class="sticky-btn" id="smsSticky" href="#">📩 Text</a>
+</div>
+
+<script>
+function buildLinks(){
+  const name=document.getElementById("name").value||"";
+  const phone=document.getElementById("phone").value||"";
+  const text=document.getElementById("msg").value||"";
+
+  const message=`QUOTE - Name: ${name}. Phone: ${phone}. Request: ${text}`;
+
+  const wa="https://wa.me/12049519134?text="+encodeURIComponent(message);
+  const sms="sms:+12049519134?&body="+encodeURIComponent(message);
+
+  document.getElementById("waTop").href=wa;
+  document.getElementById("waSticky").href=wa;
+  document.getElementById("smsTop").href=sms;
+  document.getElementById("smsSticky").href=sms;
+}
+document.addEventListener("input",buildLinks);
+buildLinks();
+</script>
+
+</body>
+</html>
